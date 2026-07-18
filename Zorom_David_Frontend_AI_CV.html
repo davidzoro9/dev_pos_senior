@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>David Zorom - Senior Front-End Engineer & AI Evaluation CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #1e293b;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      width: 210mm;
+      height: 297mm;
+      display: flex;
+      overflow: hidden;
+    }
+    
+    /* LEFT SIDEBAR */
+    .sidebar {
+      width: 32%;
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .sidebar-section {
+      margin-bottom: 20px;
+    }
+    .sidebar-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      margin-bottom: 10px;
+      color: #38bdf8;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 4px;
+    }
+    .contact-item {
+      font-size: 10.5px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.35;
+      color: #cbd5e1;
+    }
+    .contact-item strong {
+      color: #94a3b8;
+      text-transform: uppercase;
+      font-size: 8.5px;
+      margin-bottom: 2px;
+    }
+    .contact-item a {
+      color: #f8fafc;
+      text-decoration: none;
+    }
+
+    /* Skills & Tech */
+    .skills-group {
+      margin-bottom: 12px;
+    }
+    .skills-group-title {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 5px;
+      letter-spacing: 0.5px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .tag {
+      background-color: #1e293b;
+      color: #e2e8f0;
+      font-size: 8.5px;
+      padding: 2.5px 7px;
+      border-radius: 4px;
+      font-weight: 500;
+      border: 1px solid #334155;
+    }
+    .tag.highlight {
+      background-color: #0369a1;
+      color: #ffffff;
+      border-color: #0284c7;
+      font-weight: 600;
+    }
+
+    /* Education */
+    .edu-item {
+      margin-bottom: 10px;
+      font-size: 10.5px;
+      line-height: 1.35;
+    }
+    .edu-degree {
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .edu-school {
+      color: #cbd5e1;
+    }
+    .edu-date {
+      color: #64748b;
+      font-size: 9.5px;
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    /* Qualities */
+    .qualities-list {
+      list-style: none;
+    }
+    .quality-item {
+      font-size: 9.5px;
+      margin-bottom: 6px;
+      line-height: 1.3;
+      color: #cbd5e1;
+      position: relative;
+      padding-left: 10px;
+    }
+    .quality-item::before {
+      content: "•";
+      color: #38bdf8;
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    /* RIGHT CONTENT */
+    .content {
+      width: 68%;
+      padding: 30px 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .header {
+      margin-bottom: 16px;
+    }
+    .name {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+    .title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0284c7;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      margin-top: 4px;
+    }
+    
+    .section {
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      color: #0f172a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 3px;
+      margin-bottom: 8px;
+    }
+    
+    .summary-text {
+      font-size: 10.5px;
+      line-height: 1.48;
+      color: #334155;
+      text-align: justify;
+    }
+
+    /* Experience */
+    .exp-item {
+      margin-bottom: 14px;
+    }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+    .exp-role-company {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .exp-role-company span {
+      font-weight: 500;
+      color: #64748b;
+    }
+    .exp-date {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #0284c7;
+      background-color: #f0f9ff;
+      padding: 1.5px 7px;
+      border-radius: 10px;
+      border: 1px solid #bae6fd;
+    }
+    .exp-bullets {
+      list-style: none;
+      padding-left: 2px;
+    }
+    .exp-bullet {
+      font-size: 10px;
+      line-height: 1.4;
+      color: #334155;
+      position: relative;
+      padding-left: 11px;
+      margin-bottom: 3.5px;
+    }
+    .exp-bullet::before {
+      content: "•";
+      color: #0284c7;
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LEFT SIDEBAR -->
+  <div class="sidebar">
+    <!-- Contact Info -->
+    <div class="sidebar-section">
+      <div class="sidebar-title">Contact</div>
+      <div class="contact-item">
+        <strong>Phone</strong>
+        +226 56 21 36 92 <br> +226 62 27 25 69
+      </div>
+      <div class="contact-item">
+        <strong>Email</strong>
+        <a href="mailto:davidzorom9@gmail.com">davidzorom9@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <strong>Location</strong>
+        Ouagadougou, Burkina Faso
+      </div>
+      <div class="contact-item">
+        <strong>Portfolio</strong>
+        <a href="https://12-omega-vert.vercel.app" target="_blank">12-omega-vert.vercel.app</a>
+      </div>
+      <div class="contact-item">
+        <strong>LinkedIn</strong>
+        <a href="https://linkedin.com/in/david-zorom" target="_blank">linkedin.com/in/david-zorom</a>
+      </div>
+    </div>
+
+    <!-- Skills & Tech -->
+    <div class="sidebar-section">
+      <div class="sidebar-title">Required Skills</div>
+      
+      <div class="skills-group">
+        <div class="skills-group-title">Front-End & Mobile</div>
+        <div class="tags">
+          <span class="tag highlight">React</span>
+          <span class="tag highlight">React Native</span>
+          <span class="tag highlight">HTML5</span>
+          <span class="tag highlight">CSS3</span>
+          <span class="tag">JavaScript (ES6+)</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Angular</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <div class="skills-group-title">UI/UX & E-Commerce</div>
+        <div class="tags">
+          <span class="tag highlight">UX/UI Design</span>
+          <span class="tag highlight">Shopify</span>
+          <span class="tag">Liquid</span>
+          <span class="tag">Figma</span>
+          <span class="tag">Responsive UI</span>
+          <span class="tag">Accessibility (WCAG)</span>
+        </div>
+      </div>
+      
+      <div class="skills-group">
+        <div class="skills-group-title">AI Training & Evaluation</div>
+        <div class="tags">
+          <span class="tag highlight">RLHF / RLAIF</span>
+          <span class="tag">Code Preference Data</span>
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag">Model Benchmarks</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <div class="skills-group-title">Tools & Workflow</div>
+        <div class="tags">
+          <span class="tag">Git / GitHub</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">JIRA</span>
+          <span class="tag">Async Communication</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="sidebar-section">
+      <div class="sidebar-title">Education</div>
+      <div class="edu-item">
+        <div class="edu-degree">Bachelor's in Computer Science</div>
+        <div class="edu-school">Université Aube Nouvelle (CAMES)</div>
+        <div class="edu-date">2024 - 2025</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Master 1 in Networks & Telecoms</div>
+        <div class="edu-school">Institut Supérieur de Génie Info.</div>
+        <div class="edu-date">2020 - 2024</div>
+      </div>
+    </div>
+
+    <!-- Qualities -->
+    <div class="sidebar-section" style="margin-bottom: 0;">
+      <div class="sidebar-title">Core Qualities</div>
+      <ul class="qualities-list">
+        <li class="quality-item">High technical precision & clean code standards</li>
+        <li class="quality-item">Detailed asynchronous technical feedback</li>
+        <li class="quality-item">Strong UX/UI design sensibility</li>
+        <li class="quality-item">Experienced in AI model evaluation workflows</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- RIGHT CONTENT -->
+  <div class="content">
+    <div>
+      <!-- Header -->
+      <div class="header">
+        <div class="name">David Zorom</div>
+        <div class="title">Senior Front-End Engineer & AI Evaluation Specialist</div>
+      </div>
+
+      <!-- Professional Summary -->
+      <div class="section">
+        <div class="section-title">Professional Summary</div>
+        <p class="summary-text">
+          Seasoned <strong>Senior Front-End Engineer & AI Evaluation Specialist</strong> with over 5 years of hands-on experience building high-performance web and mobile applications using <strong>React, React Native, HTML5, CSS3, and Shopify</strong>. Specialized in modern UX/UI design principles, component architecture, responsive design, and e-commerce integrations. Proven expertise in AI data curation, RLHF (Reinforcement Learning from Human Feedback), code evaluation, and UI preference benchmarking for frontier AI models. Demonstrates exceptional asynchronous communication, technical feedback, and cross-functional collaboration in distributed, remote-first environments.
+        </p>
+      </div>
+
+      <!-- Experience -->
+      <div class="section" style="margin-bottom: 0;">
+        <div class="section-title">Professional Experience</div>
+        
+        <!-- Job 1 -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role-company">Lead AI Training Specialist & Front-End Engineer <br><span>TELIA Informatique</span></div>
+            <div class="exp-date">Jan 2021 – Present</div>
+          </div>
+          <ul class="exp-bullets">
+            <li class="exp-bullet"><strong>Front-End & UI Component Architecture:</strong> Architected and developed interactive, responsive web interfaces using <strong>React, HTML5, and CSS3</strong>, improving rendering speeds and user accessibility across web application suites.</li>
+            <li class="exp-bullet"><strong>AI Data Curation & RLHF Evaluation:</strong> Led technical evaluation and preference annotation for AI models (RLHF/RLAIF), creating high-fidelity front-end code datasets, prompt/response pairs, and UI layout feedback.</li>
+            <li class="exp-bullet"><strong>E-Commerce & Web Integrations:</strong> Integrated third-party APIs and specialized web modules, managing state flow, performance optimization, and cross-browser compatibility.</li>
+            <li class="exp-bullet"><strong>Technical Quality Control:</strong> Reviewed and audited complex code samples and technical documentation, providing granular feedback to align model capabilities with real-world developer standards.</li>
+            <li class="exp-bullet"><strong>Cross-Functional Collaboration:</strong> Partnered with UI designers, product managers, and remote engineering teams to execute high-impact client features.</li>
+          </ul>
+        </div>
+
+        <!-- Job 2 -->
+        <div class="exp-item" style="margin-bottom: 0;">
+          <div class="exp-header">
+            <div class="exp-role-company">Front-End & Mobile Software Developer <br><span>Freelance & Digital Solutions</span></div>
+            <div class="exp-date">Jan 2019 – Dec 2020</div>
+          </div>
+          <ul class="exp-bullets">
+            <li class="exp-bullet"><strong>React & React Native Apps:</strong> Designed and launched mobile and web applications utilizing <strong>React</strong> and <strong>React Native</strong>, delivering seamless user experiences and modern design aesthetics.</li>
+            <li class="exp-bullet"><strong>Shopify & E-Commerce Storefronts:</strong> Developed customized <strong>Shopify</strong> store themes, leveraging Liquid, custom CSS/HTML, and UI design best practices to optimize user conversion rates.</li>
+            <li class="exp-bullet"><strong>UI/UX Prototyping & Design:</strong> Created wireframes and high-fidelity UI designs, translating business requirements into intuitive, accessible user interfaces.</li>
+            <li class="exp-bullet"><strong>Technical Documentation & Code Reviews:</strong> Authored thorough technical documentation, component guides, and code evaluation notes for distributed teams.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
